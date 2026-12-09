@@ -1,5 +1,8 @@
 # getpos-web
 
+Seit 09.12.2026 erneut deployt: Der gemeinsame Statistikclient ist mit den
+übrigen Websites synchron; Getpos bleibt im bisherigen Modus ohne Login.
+
 Seit 09.12.2026 deployt: Der gemeinsame Statistikclient bleibt für Getpos im
 bisherigen Modus; die Website hat keinen Login und erfasst keine Anmeldefehler.
 Der Modus wurde per HTTPS mit abgefangenen Analytics-Anfragen geprüft.
