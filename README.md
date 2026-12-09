@@ -1,7 +1,7 @@
 # getpos-web
 
-Lokal geändert, noch nicht deployt: Die Statistik-Einstellungen stehen im Footer
-neben Impressum und Datenschutz.
+Seit 09.12.2026 deployt und per HTTPS geprüft: Die Statistik-Einstellungen stehen
+im Footer neben Impressum und Datenschutz.
 
 PHP-Teaser fuer die geplante Idee getpos Locate; seit 09.12.2026 auf
 https://getpos.de veroeffentlicht und ueber HTTPS geprueft. Es gibt noch keinen
