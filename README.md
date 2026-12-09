@@ -1,5 +1,8 @@
 # getpos-web
 
+Lokal synchronisiert: Der gemeinsame Statistikclient bleibt für Getpos im
+bisherigen Modus; die Website hat keinen Login und erfasst keine Anmeldefehler.
+
 Seit 09.12.2026 deployt und per HTTPS geprüft: Die Statistik-Einstellungen stehen
 im Footer neben Impressum und Datenschutz.
 

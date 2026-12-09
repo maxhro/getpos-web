@@ -11,7 +11,7 @@ declare(strict_types=1);
     <title>getpos | Standort per Link</title>
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/analytics.css">
-    <script type="module" src="assets/tracking.js?v=20261209-1" data-analytics-site="getpos" data-analytics-page="home" data-analytics-extended="false"></script>
+    <script type="module" src="assets/tracking.js?v=20261209-2" data-analytics-site="getpos" data-analytics-page="home" data-analytics-extended="false"></script>
 </head>
 <body>
     <header class="header">

@@ -15,7 +15,7 @@ if (!isset($legalPage, $titles[$legalPage])) {
     <title><?= htmlspecialchars($titles[$legalPage], ENT_QUOTES, 'UTF-8') ?> | getpos</title>
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/analytics.css">
-    <script type="module" src="assets/tracking.js?v=20261209-1" data-analytics-site="getpos" data-analytics-page="" data-analytics-extended="false"></script>
+    <script type="module" src="assets/tracking.js?v=20261209-2" data-analytics-site="getpos" data-analytics-page="" data-analytics-extended="false"></script>
 </head>
 <body>
     <header class="header"><a class="brand" href="./">get<span>pos</span><span class="brand-dot">.</span></a><a class="header-link legal-back" href="./">Zur Startseite <span aria-hidden="true">↗</span></a></header>

@@ -1,5 +1,5 @@
 const eventTypes = {
-    page_view: 'de.getai.web.page-view.v1', login: 'de.getai.account.login.v1', registration: 'de.getai.account.registration.v1',
+    page_view: 'de.getai.web.page-view.v1', login: 'de.getai.account.login.v1', login_failed: 'de.getai.account.login-failed.v1', registration: 'de.getai.account.registration.v1',
     download_click: 'de.getai.download.clicked.v1', product_click_chat4me: 'de.getai.product.chat4me.clicked.v1',
     product_click_buttle: 'de.getai.product.buttle.clicked.v1', product_click_powermesh: 'de.getai.product.powermesh.clicked.v1',
 };
@@ -29,6 +29,7 @@ export async function recordAnalytics({ endpoint, site, page, event, consent, vi
     try {
         const type = eventTypes[event];
         if (!type || !globalThis.crypto?.randomUUID || event === 'download_click' && !downloadIds[site]?.includes(download)) return false;
+        if (event === 'login_failed' && visitor !== undefined) return false;
         const payload = { site, page, event };
         if (extended === true && event === 'page_view') {
             payload.extended = true;
@@ -69,7 +70,7 @@ export function initializeTracking({
 } = {}) {
     if (!/^[a-z0-9_]{1,40}$/.test(site) || (page !== '' && !/^[a-z0-9_]{1,40}$/.test(page))) return;
     try { storage ??= globalThis.localStorage; } catch { storage = null; }
-    const version = extendedTracking ? 'v4' : 'v3';
+    const version = extendedTracking ? 'v5' : 'v3';
     const choiceKey = `${site}.analytics.consent.${version}`;
     const visitorKey = `${site}.analytics.visitor.${version}`;
     try {
@@ -78,6 +79,8 @@ export function initializeTracking({
         if (extendedTracking) {
             storage?.removeItem?.(`${site}.analytics.visitor.v3`);
             storage?.removeItem?.(`${site}.analytics.consent.v3`);
+            storage?.removeItem?.(`${site}.analytics.visitor.v4`);
+            storage?.removeItem?.(`${site}.analytics.consent.v4`);
         }
     } catch {}
     const lifetime = 30 * 86400000;
@@ -90,7 +93,7 @@ export function initializeTracking({
     let allowed = typeof choice?.allowed === 'boolean' && now() >= choice.savedAt && now() - choice.savedAt < lifetime ? choice.allowed : null;
     let visitor = null;
     if (blocked() || allowed !== true) removeVisitor();
-    const events = new Set(['page_view', 'login', 'registration', 'download_click',
+    const events = new Set(['page_view', 'login', 'login_failed', 'registration', 'download_click',
         'product_click_chat4me', 'product_click_buttle', 'product_click_powermesh']);
     const visitorId = () => {
         if (visitor && now() - visitor.savedAt < lifetime) return visitor.id;
@@ -107,6 +110,7 @@ export function initializeTracking({
     };
     const track = (event, download) => {
         if (!page || !events.has(event)) return;
+        if (event === 'login_failed' && !extendedTracking) return;
         if (event === 'download_click' && !downloadIds[site]?.includes(download)) return;
         const current = read(choiceKey);
         if (blocked() || allowed !== true || (storage && current?.allowed !== true) ||
@@ -115,7 +119,7 @@ export function initializeTracking({
             visitor = null;
             return;
         }
-        const id = visitorId();
+        const id = event === 'login_failed' ? undefined : visitorId();
         const referrer = extendedTracking && event === 'page_view' ? externalReferrer(documentRef.referrer, documentRef.location?.href) : undefined;
         void Promise.resolve(send({ endpoint: 'https://analytics.getai.de/collect.php', site, page, event, consent: true,
             ...(id ? { visitor: id } : {}), ...(event === 'download_click' ? { download } : {}),
@@ -141,6 +145,12 @@ export function initializeTracking({
             panel.querySelector('a').setAttribute('data-action', 'privacy');
         }
         documentRef.body.append(panel);
+    }
+    if (extendedTracking) {
+        const english = documentRef.documentElement?.lang?.toLowerCase().startsWith('en');
+        const copy = documentRef.createElement('p');
+        copy.textContent = english ? 'Where offered, unsuccessful sign-ins are also counted with your consent, without a browser identifier or location.' : 'Soweit angeboten, werden mit Ihrer Zustimmung auch fehlgeschlagene Anmeldungen ohne Browserkennung oder Standort gezählt.';
+        panel.querySelector('.analytics-consent-copy').append(copy);
     }
     const accept = panel.querySelector('[data-consent-accept]');
     const reject = panel.querySelector('[data-consent-reject]');
