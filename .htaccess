@@ -1,0 +1,18 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [END]
+    RewriteCond %{HTTP_HOST} ^www\.getpos\.de$ [NC]
+    RewriteRule ^ https://getpos.de%{REQUEST_URI} [R=301,L,NE]
+    RewriteCond %{DOCUMENT_ROOT}/.getpos-maintenance -f
+    RewriteRule ^ - [R=503,END]
+    RewriteRule ^$ /index.php [END]
+    RewriteRule (^|/)\. - [F,END,NC]
+</IfModule>
+ErrorDocument 503 "Wartung / Maintenance"
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
