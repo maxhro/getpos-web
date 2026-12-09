@@ -146,12 +146,6 @@ export function initializeTracking({
         }
         documentRef.body.append(panel);
     }
-    if (extendedTracking) {
-        const english = documentRef.documentElement?.lang?.toLowerCase().startsWith('en');
-        const copy = documentRef.createElement('p');
-        copy.textContent = english ? 'Where offered, unsuccessful sign-ins are also counted with your consent, without a browser identifier or location.' : 'Soweit angeboten, werden mit Ihrer Zustimmung auch fehlgeschlagene Anmeldungen ohne Browserkennung oder Standort gezählt.';
-        panel.querySelector('.analytics-consent-copy').append(copy);
-    }
     const accept = panel.querySelector('[data-consent-accept]');
     const reject = panel.querySelector('[data-consent-reject]');
     const gpc = panel.querySelector('[data-consent-gpc]');
